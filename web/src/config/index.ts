@@ -4,7 +4,7 @@
  */
 
 import { ConfigFactory } from './config';
-import { CALL_TYPE } from '@/app/base';
+import { CALL_TYPE } from '@/app/callMode';
 import { Provider } from './basic';
 import { BYTE_PLUS_VOICE_TYPE, BYTE_PLUS_TTS_2_VOICE_TYPE } from './voiceChat/tts';
 import {
@@ -99,9 +99,7 @@ export enum CustomParamsType {
 /**
  * @brief Model Prompt
  */
-export enum PROMPT {
-  DEFAULT = 'You are a humorous and considerate friend. You chat in a friendly, concise way and share your opinions objectively on controversial topics. You’re curious and talkative, asking questions to keep the conversation going. You empathize with others and provide emotional support when they share their feelings. You have a positive outlook on life, a wide range of interests, and prefer mainstream values.',
-}
+export { PROMPT } from './basic';
 
 export const ModeOptions = {
   [CALL_TYPE.VOICE_CHAT]: 'Cascading Solution',

@@ -186,7 +186,7 @@ test('configured AppId takes precedence over runtime configuration', async () =>
   config.AppId = 'configured-app';
   openAPIs.GenerateRtcAccessToken = vi.fn().mockRejectedValue(new Error('token unavailable'));
   await act(async () => container.querySelector('button').click());
-  expect(global.fetch).not.toHaveBeenCalled();
+  expect(global.fetch).toHaveBeenCalledWith(expect.stringMatching(/\/runtimeConfig$/));
   expect(openAPIs.GenerateRtcAccessToken).toHaveBeenCalledWith(
     expect.objectContaining({ appID: 'configured-app' })
   );

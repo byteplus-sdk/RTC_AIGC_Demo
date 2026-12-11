@@ -19,12 +19,12 @@ const AGENT_ACTIONS = new Set([
   'StartVoiceChatWithRealtimeAPI', 'StopVoiceChatWithRealtimeAPI',
 ]);
 
-function createApp({ fetchImpl, env = process.env, probeSpeech } = {}) {
+function createApp({ fetchImpl, env = process.env, probeSpeech, execFileImpl } = {}) {
   const config = loadConfig(env);
   const app = new Koa();
   const controller = new AbortController();
   const createRuntime = config.cliPath ? createCliRuntime : createManualRuntime;
-  const runtime = createRuntime(config, { env, fetchImpl, probeSpeech, signal: controller.signal });
+  const runtime = createRuntime(config, { env, fetchImpl, probeSpeech, execFileImpl, signal: controller.signal });
   const lifecycle = createAgentLifecycle(runtime.invoke);
   app.stopActiveAgents = lifecycle.stop;
   app.abortAgentRequests = () => controller.abort();
@@ -59,7 +59,7 @@ function createApp({ fetchImpl, env = process.env, probeSpeech } = {}) {
       return;
     }
     if (ctx.method === 'GET' && ctx.path === '/runtimeConfig') {
-      ctx.body = { Result: { appId: config.appId } };
+      ctx.body = { Result: runtime.runtimeConfig ? await runtime.runtimeConfig() : { appId: config.appId } };
       return;
     }
 
@@ -71,7 +71,7 @@ function createApp({ fetchImpl, env = process.env, probeSpeech } = {}) {
       const action = ctx.request.query.action;
 
       if (!AGENT_ACTIONS.has(action)) ctx.throw(400, `unsupported action ${action}`);
-      runtime.prepare(action, body);
+      await runtime.prepare(action, body);
       ctx.body = await lifecycle.request(action, body);
       return;
     }
@@ -88,7 +88,8 @@ function createApp({ fetchImpl, env = process.env, probeSpeech } = {}) {
       if (![appID, roomID, userID].every((value) => typeof value === 'string' && value.trim())) {
         ctx.throw(400, 'appID, roomID and userID are required');
       }
-      if (appID !== config.appId) ctx.throw(400, 'appID does not match RTC_APP_ID');
+      const appId = config.cliPath ? (await runtime.runtimeConfig()).appId : config.appId;
+      if (appID !== appId) ctx.throw(400, config.cliPath ? 'appID does not match the active RTC application' : 'appID does not match RTC_APP_ID');
       const accessToken = await runtime.issueToken({ appID, roomID, userID });
       ctx.body = {
         ResponseMetadata,

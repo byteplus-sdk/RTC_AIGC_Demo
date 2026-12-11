@@ -3,8 +3,12 @@
  * SPDX-license-identifier: BSD-3-Clause
  */
 
-import { useState } from 'react';
-import { Button, Drawer } from '@arco-design/web-react';
+import { useEffect, useState } from 'react';
+import { Button, Drawer, Message } from '@arco-design/web-react';
+import { useDispatch } from 'react-redux';
+import { getCallMode } from '@/app/base';
+import { loadRuntimeConfig } from '@/app/runtime';
+import { updateCallMode } from '@/store/slices/room';
 import { IconSettings } from '@arco-design/web-react/icon';
 import Header from '@/components/Header';
 import ResizeWrapper from '@/components/ResizeWrapper';
@@ -15,6 +19,12 @@ import styles from './index.module.less';
 
 export default function () {
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const dispatch = useDispatch();
+  useEffect(() => {
+    void loadRuntimeConfig()
+      .then(() => dispatch(updateCallMode({ callMode: getCallMode() })))
+      .catch((error) => Message.error(error.message));
+  }, [dispatch]);
   return (
     <ResizeWrapper className={styles.container}>
       <Header>

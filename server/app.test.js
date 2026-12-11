@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const fetch = require('node-fetch');
+const { Writable } = require('node:stream');
 const { createApp, loadConfig } = require('./app');
 const { validateProviderConfig } = require('./providerConfig');
 
@@ -403,6 +404,72 @@ test('runtime configuration exposes the public AppId', async (t) => {
   const res = await fetch(`${base}/runtimeConfig`);
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { Result: { appId: 'test-app' } });
+});
+
+function cliResponse(data, onCommand = () => {}) {
+  return (file, args, options, callback) => {
+    assert.equal(file, '/selected-cli');
+    assert.equal(options.cwd, '/selected-project');
+    onCommand(args);
+    const result = args[1] === 'config' ? data : { token: 'fixture-token' };
+    return { stdin: new Writable({ write(_, __, next) { next(); }, final(next) { callback(null, JSON.stringify({ ok: true, data: result })); next(); } }) };
+  };
+}
+
+test('HTTP runtime configuration passes legacy, partial and full CLI states', async (t) => {
+  const cliEnv = { RTC_APP_ID: 'bootstrap-app', BYTEPLUS_RTC_CLI_PATH: '/selected-cli', BYTEPLUS_RTC_PROJECT_DIR: '/selected-project' };
+  for (const data of [
+    { configured: false },
+    { configured: true, configuration: { mode: 'voice-chat' }, ready: false, readiness: { field: 'onboarding.asr.provider', message: 'Choose ASR.' } },
+    { configured: true, configuration: { mode: 'voice-chat' }, ready: true, request: { AppId: 'saved-app', AgentConfig: { UserID: 'guide' }, Config: { LLMConfig: { MCP: [{ Name: 'knowledge', InterestedTools: ['lookup'] }] } } } },
+  ]) {
+    const base = await serve(t, { env: cliEnv, execFileImpl: cliResponse(data, args => assert.deepEqual(args, ['--format=json', 'config', 'show', '--runtime'])) });
+    const response = await fetch(base + '/runtimeConfig');
+    assert.equal(response.status, 200);
+    const { Result } = await response.json();
+    assert.equal(Result.appId, data.request?.AppId || cliEnv.RTC_APP_ID);
+    assert.equal(Result.configured, data.configured);
+    assert.deepEqual(Result.configuration, data.configuration ?? null);
+    assert.deepEqual(Result.request, data.request ?? null);
+    assert.deepEqual(Result.readiness, data.readiness ?? null);
+    assert.deepEqual(Object.keys(Result).sort(), ['appId', 'configured', 'configuration', 'request', 'ready', 'readiness', 'missing_env', 'missing_credentials'].sort());
+  }
+});
+
+test('CLI token matching uses the active saved AppId and legacy environment fallback', async (t) => {
+  for (const configured of [true, false]) {
+    const calls = [];
+    const data = { configured, request: configured ? { AppId: 'saved-app' } : null };
+    const base = await serve(t, { env: { RTC_APP_ID: 'bootstrap-app', BYTEPLUS_RTC_CLI_PATH: '/selected-cli', BYTEPLUS_RTC_PROJECT_DIR: '/selected-project' }, execFileImpl: cliResponse(data, args => calls.push(args)) });
+    const appID = configured ? 'saved-app' : 'bootstrap-app';
+    const response = await post(base + '/generateRtcAccessToken', { appID, roomID: 'room', userID: 'user' });
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).Result.token, 'fixture-token');
+    assert.deepEqual(calls, [['--format=json', 'config', 'show', '--runtime'], ['--format=json', 'token', 'issue', '--room-id', 'room', '--user-id', 'user']]);
+    const rejected = await post(base + '/generateRtcAccessToken', { appID: 'wrong-app', roomID: 'room', userID: 'user' });
+    assert.equal(rejected.status, 400);
+    assert.equal(calls.filter(args => args[1] === 'token').length, 1);
+  }
+});
+
+test('HTTP Realtime awaits CLI readiness before invocation and reports partial fields', async (t) => {
+  for (const ready of [true, false]) {
+    let prepared = false;
+    let invocations = 0;
+    const data = { configured: true, configuration: { mode: 'realtime' }, ready, request: ready ? { AppId: 'saved-app', LLMConfig: { Provider: 'openai' } } : null,
+      readiness: ready ? null : { field: 'onboarding.realtime.credentials.APIKey', message: 'Configure the key.' } };
+    const base = await serve(t, { env: { RTC_APP_ID: 'bootstrap-app', BYTEPLUS_RTC_CLI_PATH: '/selected-cli', BYTEPLUS_RTC_PROJECT_DIR: '/selected-project' }, execFileImpl(file, args, options, callback) {
+      return { stdin: new Writable({ write(_, __, next) { next(); }, final(next) {
+        if (args[1] === 'config') setImmediate(() => { prepared = true; callback(null, JSON.stringify({ ok: true, data })); });
+        else { assert.equal(prepared, true); invocations++; callback(null, JSON.stringify({ ok: true, data: { body: { Result: 'ok' } } })); }
+        next();
+      } }) };
+    } });
+    const response = await post(base + '/proxyAIGCFetch?action=StartVoiceChatWithRealtimeAPI', { AppId: 'saved-app', RoomId: 'room', TaskId: 'task', LLMConfig: { Provider: 'openai', Voice: 'alloy' } });
+    assert.equal(response.status, ready ? 200 : 502);
+    assert.equal(invocations, ready ? 1 : 0);
+    if (!ready) assert.match((await response.json()).ResponseMetadata.Error.Message, /onboarding.realtime.credentials.APIKey.*Skill/);
+  }
 });
 
 
