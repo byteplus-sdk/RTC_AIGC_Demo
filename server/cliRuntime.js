@@ -28,8 +28,25 @@ function createCliRuntime(config, { env, signal, execFileImpl = execFile }) {
     });
   }
 
-  function prepare(action, body) {
+  function configurationIssue(data) {
+    const detail = [data.readiness?.field, data.readiness?.message, ...(data.missing_env || []), ...(data.missing_credentials || [])].filter(Boolean).join(': ');
+    return { stage: 'configuration', message: `${detail || 'Complete the saved configuration.'} Continue with the byted-bp-convo-guide Skill.` };
+  }
+
+  async function runtimeConfig() {
+    const data = await run(['config', 'show', '--runtime']);
+    return { appId: data.request?.AppId || config.appId, configured: Boolean(data.configured),
+      configuration: data.configuration ?? null, request: data.request ?? null, ready: Boolean(data.ready),
+      readiness: data.readiness ?? null, missing_env: data.missing_env || [], missing_credentials: data.missing_credentials || [] };
+  }
+
+  async function prepare(action, body) {
     if (action === 'StartVoiceChatWithRealtimeAPI') {
+      const data = await runtimeConfig();
+      if (data.configured && data.configuration?.mode === 'realtime') {
+        if (!data.ready) throw new Error(configurationIssue(data).message);
+        return;
+      }
       validateProviderConfig(action, body, env);
       injectSensitiveInfo(body, false, { action, env });
     }
@@ -38,6 +55,10 @@ function createCliRuntime(config, { env, signal, execFileImpl = execFile }) {
   async function check(action, body) {
     try {
       if (action === 'StartVoiceChatWithRealtimeAPI') {
+        const data = await runtimeConfig();
+        if (data.configured && data.configuration?.mode === 'realtime') {
+          return { ready: data.ready, issues: data.ready ? [] : [configurationIssue(data)] };
+        }
         validateProviderConfig(action, body, env);
         return { ready: true, issues: [] };
       }
@@ -65,7 +86,7 @@ function createCliRuntime(config, { env, signal, execFileImpl = execFile }) {
     return { ResponseMetadata: { Action: action }, Result: 'ok' };
   }
 
-  return { check, prepare, issueToken, invoke };
+  return { check, prepare, issueToken, invoke, runtimeConfig };
 }
 
 module.exports = { createCliRuntime };

@@ -15,4 +15,5 @@ The API listens on port 3001 by default. Set `SERVER_PORT` to change it.
 | Endpoint | Response |
 | :-- | :-- |
 | `GET /health` | `{ ok }` reports API availability. |
+| `GET /runtimeConfig` | `{ Result: { appId, configured, configuration, request, readiness } }` returns public project configuration from `config show --runtime` in CLI mode, or `{ Result: { appId } }` in manual mode. |
 | `POST /preflight?action=StartVoiceChat` | `{ ready, issues }` reports provider configuration and access checks. The web app calls it when settings change and before joining a room. |

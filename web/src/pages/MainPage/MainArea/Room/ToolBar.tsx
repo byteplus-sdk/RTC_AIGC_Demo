@@ -13,9 +13,9 @@ import Menu from '../../Menu';
 
 import { RootState } from '@/store';
 import RtcClient from '@/lib/RtcClient';
+import Config from '@/config';
 import { updateAIConfig, updateLocalUser } from '@/store/slices/room';
 import { isRealTimeCallMode } from '@/app/base';
-import { isVisionMode } from '@/config/voiceChat/llm';
 import { SCENE } from '@/config/scene';
 import CameraOpenSVG from '@/assets/img/CameraOpen.svg';
 import CameraCloseSVG from '@/assets/img/CameraClose.svg';
@@ -45,7 +45,7 @@ function ToolBar(props: React.HTMLAttributes<HTMLDivElement>) {
   );
   const mediaBusy = useRef(false);
   const realtime = isRealTimeCallMode();
-  const supportsVision = realtime ? scene !== SCENE.CUSTOM : isVisionMode(aiConfig.Model);
+  const supportsVision = realtime ? scene !== SCENE.CUSTOM : Config.SupportsVision;
   const canUseCamera = scene !== SCENE.SCREEN_READER && (realtime || supportsVision);
   const cameraBlocked =
     !canUseCamera ||

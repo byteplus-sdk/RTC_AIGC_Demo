@@ -14,6 +14,8 @@ Use Node.js 22 (>=22.13) and npm 10. Choose one setup path below.
 
 The CLI saves your RTC settings and your choices for Flexible (model and speech resources), Realtime (OpenAI API key), or both in `.env.local`.
 
+The BytePlus conversational AI Skill guides ASR, LLM, TTS, avatar, and feature choices. Saved project configuration loads when the page opens; use **Configure** or the Skill to change these settings. This workflow requires the CLI development build with `config show --runtime`.
+
 ```shell
 npm install -g @byteplus/convo-cli
 convo-cli auth login --browser=open
@@ -105,7 +107,7 @@ API URL before building. On the API server, set the same `REACT_APP_AIGC_PROXY_H
 and set `DEMO_WEB_ORIGIN` to the exact frontend origin (for example,
 `https://demo.example.com`). For Flexible mode with ModelArk, set
 `REACT_APP_MODEL_ENDPOINT_ID` to populate the default endpoint.
-`REACT_APP_RTC_APP_ID` overrides the AppID returned by the API server.
+`REACT_APP_RTC_APP_ID` sets the AppID in manual mode.
 
 ## Troubleshooting
 

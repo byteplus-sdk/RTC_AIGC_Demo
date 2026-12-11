@@ -9,6 +9,7 @@ import BytePlusRTC, { MediaType } from '@byteplus/rtc';
 import { Modal } from '@arco-design/web-react';
 import Utils from '@/utils/utils';
 import openAPIs from '@/app/index';
+import { loadRuntimeConfig } from '@/app/runtime';
 import { checkCallConfiguration } from '@/app/preflight';
 import RtcClient from '@/lib/RtcClient';
 import {
@@ -30,7 +31,7 @@ import {
   setDevicePermissions,
 } from '@/store/slices/device';
 import logger from '@/utils/logger';
-import aigcConfig, { AIGC_PROXY_HOST } from '@/config';
+import aigcConfig from '@/config';
 
 export interface FormProps {
   username: string;
@@ -95,15 +96,7 @@ export const useJoin = (): [
         return;
       }
 
-      if (!aigcConfig.AppId || aigcConfig.AppId === 'Your AppId') {
-        const response = await fetch(`${AIGC_PROXY_HOST}/runtimeConfig`);
-        const runtime = await response.json();
-        const appId = runtime?.Result?.appId;
-        if (!response.ok || typeof appId !== 'string' || !appId.trim()) {
-          throw new Error('The local service returned no RTC AppId. Check RTC_APP_ID.');
-        }
-        aigcConfig.AppId = appId;
-      }
+      await loadRuntimeConfig();
       const readiness = await checkCallConfiguration(aigcConfig.config);
       if (!readiness.ready)
         throw new Error(readiness.issues.map((issue) => issue.message).join('\n'));
