@@ -10,7 +10,7 @@ import RtcClient from '@/lib/RtcClient';
 import { COMMAND } from '@/utils/handler';
 import { setInterruptMsg } from '@/store/slices/room';
 import StopRobotBtn from '@/assets/img/StopRobotBtn.svg';
-import style from './index.module.less';
+import style from './index.module.css';
 
 function AudioController(props: React.HTMLAttributes<HTMLDivElement>) {
   const { className, ...rest } = props;

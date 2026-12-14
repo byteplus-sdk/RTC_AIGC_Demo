@@ -4,7 +4,7 @@
  */
 
 import { IconUser } from '@arco-design/web-react/icon';
-import styles from './index.module.less';
+import styles from './index.module.css';
 
 interface IUserTagProps {
   name: string;

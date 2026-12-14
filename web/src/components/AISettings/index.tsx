@@ -64,7 +64,7 @@ import {
   isLlmProviderAllowedForWebSearch,
 } from '@/config/voiceChat/llm';
 import { AvatarMap, RealtimeAvatarMap } from '@/config/voiceChat/avatar';
-import styles from './index.module.less';
+import styles from './index.module.css';
 
 type ProviderOption = {
   key: Provider;

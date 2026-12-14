@@ -1,4 +1,4 @@
-import styles from './index.module.less';
+import styles from './index.module.css';
 
 interface ITitleCardProps extends React.HTMLAttributes<HTMLDivElement> {
   title: string;

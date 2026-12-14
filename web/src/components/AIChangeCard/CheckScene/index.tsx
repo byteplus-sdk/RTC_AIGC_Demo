@@ -1,5 +1,5 @@
 import CheckedSVG from '@/assets/img/Checked.svg';
-import styles from './index.module.less';
+import styles from './index.module.css';
 
 interface IProps {
   checked: boolean;

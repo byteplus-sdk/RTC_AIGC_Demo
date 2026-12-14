@@ -15,7 +15,7 @@ import ResizeWrapper from '@/components/ResizeWrapper';
 import Menu from './Menu';
 import utils from '@/utils/utils';
 import MainArea from './MainArea';
-import styles from './index.module.less';
+import styles from './index.module.css';
 
 export default function () {
   const [settingsOpen, setSettingsOpen] = useState(false);

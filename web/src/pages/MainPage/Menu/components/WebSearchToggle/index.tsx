@@ -13,7 +13,7 @@ import { isLlmProviderAllowedForWebSearch } from '@/config/voiceChat/llm';
 import RtcClient from '@/lib/RtcClient';
 import { useDeviceState } from '@/lib/useCommon';
 import { RootState } from '@/store';
-import styles from '../Interrupt/index.module.less';
+import styles from '../Interrupt/index.module.css';
 
 function WebSearchToggle() {
   const dispatch = useDispatch();

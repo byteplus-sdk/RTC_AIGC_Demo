@@ -4,7 +4,7 @@ export enum CALL_TYPE {
 }
 
 export const getCallMode = (): CALL_TYPE => {
-  const mode = sessionStorage.getItem('call_type') || import.meta.env.REACT_APP_MODE || import.meta.env.MODE;
+  const mode = sessionStorage.getItem('call_type') || process.env.REACT_APP_MODE;
   return mode === CALL_TYPE.REAL_TIME ? CALL_TYPE.REAL_TIME : CALL_TYPE.VOICE_CHAT;
 };
 

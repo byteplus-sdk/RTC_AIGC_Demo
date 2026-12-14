@@ -4,7 +4,7 @@
  */
 
 import { memo } from 'react';
-import styles from './index.module.less';
+import styles from './index.module.css';
 
 function Loading() {
   return (

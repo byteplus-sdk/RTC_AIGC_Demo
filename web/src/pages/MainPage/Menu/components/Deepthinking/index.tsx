@@ -6,7 +6,7 @@ import { RootState } from '@/store';
 import { clearHistoryMsg, updateAIConfig } from '@/store/slices/room';
 import { THINKING_TYPE } from '@/config/voiceChat/llm';
 import RtcClient from '@/lib/RtcClient';
-import styles from './index.module.less';
+import styles from './index.module.css';
 
 export default function Deepthinking() {
   const value = useSelector((state: RootState) => state.room.aiConfig.ThinkingType);

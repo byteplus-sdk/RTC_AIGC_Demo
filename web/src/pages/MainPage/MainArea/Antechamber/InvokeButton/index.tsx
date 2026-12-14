@@ -4,7 +4,7 @@
  */
 
 import Loading from './loading';
-import style from './index.module.less';
+import style from './index.module.css';
 import CallButtonSVG from '@/assets/img/CallWrapper.svg';
 import PhoneSVG from '@/assets/img/Phone.svg';
 

@@ -16,8 +16,8 @@ import {
 import RtcClient from '@/lib/RtcClient';
 import store, { type RootState } from '@/store';
 import { updateAIConfig } from '@/store/slices/room';
-import menuStyles from '../../index.module.less';
-import styles from './index.module.less';
+import menuStyles from '../../index.module.css';
+import styles from './index.module.css';
 
 let mcpRowIdSeq = 0;
 const newRowId = () => `mcp-row-${++mcpRowIdSeq}`;

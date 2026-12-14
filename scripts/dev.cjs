@@ -170,7 +170,7 @@ async function main(args = process.argv.slice(2)) {
     port = await selectWebPort(env);
     env.PORT = String(port);
     try {
-      specs.push({ name: 'web', args: [packageBin(webRequire, 'vite', 'vite'), '--clearScreen', 'false'], env: webEnvironment(env, port) });
+      specs.push({ name: 'web', args: [packageBin(webRequire, 'next', 'next'), 'dev', '--hostname', env.HOST?.trim() || '127.0.0.1', '--port', String(port)], env: webEnvironment(env, port) });
     } catch { throw new Error('Web dependencies are missing. Run npm run setup in the repository root.'); }
   }
   console.log(`[dev] Configuration: ${envFile}${loaded.error ? ' (using environment variables)' : ''}`);

@@ -1,10 +1,10 @@
 # BytePlus RTC Conversational AI Demo
 
 Talk to an AI agent in your browser, or share your screen and ask it to explain
-what you see. This React demo supports OpenAI Realtime and a Flexible mode
+what you see. This Next.js demo supports OpenAI Realtime and a Flexible mode
 where you choose the speech recognition, language model, and text-to-speech providers.
 
-[Try the online demo](https://demo.byteplus.com/rtc/solution/aigc) · [CLI setup](#cli-setup) · [Manual setup](#manual-setup)
+[Try the online demo](https://demo.byteplus.com/rtc/solution/aigc) · [CLI setup](#cli-setup) · [Manual setup](#manual-setup) · [IGA Pages](#deploy-to-byteplus-iga-pages)
 
 ## Setup and configuration
 
@@ -14,7 +14,7 @@ Use Node.js 22 (>=22.13) and npm 10. Choose one setup path below.
 
 The CLI saves your RTC settings and your choices for Flexible (model and speech resources), Realtime (OpenAI API key), or both in `.env.local`.
 
-The BytePlus conversational AI Skill guides ASR, LLM, TTS, avatar, and feature choices. Saved project configuration loads when the page opens; use **Configure** or the Skill to change these settings. This workflow requires the CLI development build with `config show --runtime`.
+The BytePlus conversational AI Skill guides ASR, LLM, TTS, avatar, and feature choices. Saved project configuration loads when the page opens; use **Configure** or the Skill to change these settings. This workflow requires convo-cli 0.0.1 or later with `config show --runtime`.
 
 ```shell
 npm install -g @byteplus/convo-cli
@@ -102,12 +102,52 @@ npm test
 npm run build
 ```
 
-The build writes to `web/dist/`. Set `REACT_APP_AIGC_PROXY_HOST` to the deployed
-API URL before building. On the API server, set the same `REACT_APP_AIGC_PROXY_HOST`
-and set `DEMO_WEB_ORIGIN` to the exact frontend origin (for example,
-`https://demo.example.com`). For Flexible mode with ModelArk, set
-`REACT_APP_MODEL_ENDPOINT_ID` to populate the default endpoint.
-`REACT_APP_RTC_APP_ID` sets the AppID in manual mode.
+Run `npm start` after building to serve the Next.js application and its API at
+`/api`. The local build writes to `web/.next/`. For a separate API deployment,
+set `REACT_APP_AIGC_PROXY_HOST` on both services and `DEMO_WEB_ORIGIN` on the
+API server to the exact frontend origin. Rebuild after changing public settings.
+
+## Deploy to BytePlus IGA Pages
+
+With a configured upload project, ask the BytePlus conversational AI Skill:
+“Deploy this RTC Demo to IGA Pages and give me the preview URL.”
+
+### First deployment
+
+1. Run `npm run setup` in the Demo root. The Web package includes the IGA CLI.
+2. In `web/`, run `npm run iga -- whoami` and sign in with `npm run iga -- login` if needed.
+   Link an existing upload project with `npm run iga -- pages link --project <name>`
+   or create one with `npm run iga -- pages link --name <name>`. Select Node.js 22.
+   Keep the association in `web/.iga/project.json`. Prebuilt deployments require an upload project.
+3. Set the following runtime variables in the Pages console or use
+   `npm run iga -- pages env add NAME` from `web/` for hidden input.
+
+| Use | Variables |
+| --- | --- |
+| All deployments | `DEMO_ACCESS_PASSWORD`, `RTC_APP_ID`, `RTC_APP_KEY`, `BYTEPLUS_ACCESS_KEY_ID`, `BYTEPLUS_SECRET_ACCESS_KEY` |
+| Flexible with ModelArk and BytePlus speech | `BYTEPLUS_MODEL_ENDPOINT_ID`, `BYTEPLUS_MODEL_API_KEY`, `BYTEPLUS_SEED_SPEECH_APP_ID`, `BYTEPLUS_SEED_SPEECH_ACCESS_TOKEN` |
+| Realtime | `OPENAI_API_KEY` |
+
+Use a unique random access password and dedicated credentials with limited permissions.
+Anyone with the password can start billable calls. Keep local configuration in the
+root `.env.local`. Pages reads its own runtime credentials. Select the desired
+providers in **Configure** on the deployed site. Other providers are listed in
+[.env.example](.env.example).
+
+### Publish from the Demo root
+
+```shell
+npm run pages:deploy
+```
+
+The command checks the linked project and required variable names, builds
+`web/.iga/`, tests the packaged server with temporary credentials and uploads
+the verified output. For a local build and smoke test, run `npm run pages:build`.
+Use `npm run build` again before serving the regular local production build.
+
+Open the returned HTTPS URL and sign in as `demo` with `DEMO_ACCESS_PASSWORD`.
+Verify **Configure**, the provider check and a call with an audible reply. End
+the call. Redeploy after changing Pages variables.
 
 ## Troubleshooting
 

@@ -12,7 +12,7 @@ import aigcConfig from '@/config';
 import InvokeButton from '@/pages/MainPage/MainArea/Antechamber/InvokeButton';
 import { useJoin } from '@/lib/useCommon';
 import { updateFullScreen } from '@/store/slices/room';
-import style from './index.module.less';
+import style from './index.module.css';
 
 function Antechamber() {
   const dispatch = useDispatch();

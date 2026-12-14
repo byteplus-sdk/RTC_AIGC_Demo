@@ -5,7 +5,7 @@
 
 import { useSelector } from 'react-redux';
 import UserTag from '../UserTag';
-import style from './index.module.less';
+import style from './index.module.css';
 import { RootState } from '@/store';
 import Config from '../../config';
 

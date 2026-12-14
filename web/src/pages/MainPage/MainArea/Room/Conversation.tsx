@@ -15,7 +15,7 @@ import { isRealTimeCallMode } from '@/app/base';
 import AIAvatarReadying from '@/components/AIAvatarLoading';
 import USER_AVATAR from '@/assets/img/UserAvatar.png';
 import { Icon, Name } from '@/config/scene';
-import styles from './index.module.less';
+import styles from './index.module.css';
 
 const SubtitleSource = React.createContext('');
 

@@ -3,7 +3,7 @@
  * SPDX-license-identifier: BSD-3-Clause
  */
 
-import styles from './index.module.less';
+import styles from './index.module.css';
 import AnchorSVG from '@/assets/img/Anchor.svg';
 
 type IAnchorTitleProps = {

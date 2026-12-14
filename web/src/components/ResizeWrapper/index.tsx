@@ -4,7 +4,7 @@
  */
 
 import { useEffect, useRef } from 'react';
-import styles from './index.module.less';
+import styles from './index.module.css';
 
 export type IWrapperProps = React.PropsWithChildren & {
   className?: string;

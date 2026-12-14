@@ -6,7 +6,7 @@
 import React, { useState } from 'react';
 import { Drawer } from '@arco-design/web-react';
 import { IconRight } from '@arco-design/web-react/icon';
-import styles from './index.module.less';
+import styles from './index.module.css';
 
 type IDrawerRowItemProps = {
   btnSrc?: string;

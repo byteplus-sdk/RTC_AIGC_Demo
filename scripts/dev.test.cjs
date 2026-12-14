@@ -205,20 +205,11 @@ for (const signal of ['SIGINT', 'SIGTERM']) {
   });
 }
 
-test('development proxy matches the API listener and uses an explicit port', async () => {
-  const { default: configure } = await import('../web/vite.config.mjs');
-  const previous = { SERVER_PORT: process.env.SERVER_PORT, PORT: process.env.PORT, HOST: process.env.HOST };
-  try {
-    Object.assign(process.env, { SERVER_PORT: '3101', PORT: '3100', HOST: '127.0.0.1' });
-    const config = configure({ mode: 'development' });
-    assert.equal(config.server.proxy['/preflight'].target, 'http://127.0.0.1:3101');
-    assert.equal(config.server.port, 3100);
-    assert.equal(config.server.strictPort, true);
-    assert.equal(config.envPrefix, 'REACT_APP_');
-  } finally {
-    for (const [key, value] of Object.entries(previous)) {
-      if (value === undefined) delete process.env[key];
-      else process.env[key] = value;
-    }
-  }
+test('development proxy matches the API listener', async () => {
+  const { apiRewrites } = await import('../web/next.config.mjs');
+  assert.deepEqual(apiRewrites({ SERVER_PORT: '3101', HOST: '127.0.0.1' }), [
+    { source: '/api/:path*', destination: 'http://127.0.0.1:3101/:path*' },
+    { source: '/runtimeConfig', destination: 'http://127.0.0.1:3101/runtimeConfig' },
+  ]);
+  assert.equal(apiRewrites({ HOST: '::' })[0].destination, 'http://[::1]:3001/:path*');
 });

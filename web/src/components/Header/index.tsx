@@ -6,7 +6,7 @@
 import { Divider } from '@arco-design/web-react';
 import NetworkIndicator from '@/components/NetworkIndicator';
 import utils from '@/utils/utils';
-import styles from './index.module.less';
+import styles from './index.module.css';
 import Logo from '@/assets/img/Logo.svg';
 
 interface HeaderProps {

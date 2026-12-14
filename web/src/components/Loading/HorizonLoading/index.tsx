@@ -4,7 +4,7 @@
  */
 
 import { memo } from 'react';
-import style from './index.module.less';
+import style from './index.module.css';
 
 interface ILoadingProps extends React.HTMLAttributes<HTMLDivElement> {
   dotClassName?: string;

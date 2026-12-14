@@ -4,7 +4,7 @@ import CheckBox from '@/components/CheckBox';
 import utils from '@/utils/utils';
 import { BYTEPLUS_ASR_LABEL, BYTEPLUS_TTS_LABEL } from '@/config/voiceChat/seedVersion';
 import { Provider } from '@/config/basic';
-import styles from './index.module.less';
+import styles from './index.module.css';
 
 const TAB_LABEL: Record<string, string> = {
   ...BYTEPLUS_ASR_LABEL,

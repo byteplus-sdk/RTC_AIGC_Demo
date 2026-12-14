@@ -22,7 +22,7 @@ import CameraCloseSVG from '@/assets/img/CameraClose.svg';
 import ScreenOnSVG from '@/assets/img/ScreenOn.svg';
 import ScreenOffSVG from '@/assets/img/ScreenOff.svg';
 
-import style from './index.module.less';
+import style from './index.module.css';
 import MicOpenSVG from '@/assets/img/MicOpen.svg';
 import SettingSVG from '@/assets/img/Setting.svg';
 import MicCloseSVG from '@/assets/img/MicClose.svg';

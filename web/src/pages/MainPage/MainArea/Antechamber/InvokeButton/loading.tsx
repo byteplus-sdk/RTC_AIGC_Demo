@@ -3,7 +3,7 @@
  * SPDX-license-identifier: BSD-3-Clause
  */
 
-import style from './index.module.less';
+import style from './index.module.css';
 
 function Loading(props: React.HTMLAttributes<HTMLDivElement>) {
   const { className = '', ...rest } = props;

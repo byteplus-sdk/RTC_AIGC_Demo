@@ -9,7 +9,7 @@ import SessionTime from './components/SessionTime';
 import Deepthinking from './components/Deepthinking';
 import { isDeepThinkingMode } from '@/config/voiceChat/llm';
 import McpHomeBlock from './components/McpHomeBlock';
-import styles from './index.module.less';
+import styles from './index.module.css';
 import demoPackage from '../../../../package.json';
 
 function Menu() {

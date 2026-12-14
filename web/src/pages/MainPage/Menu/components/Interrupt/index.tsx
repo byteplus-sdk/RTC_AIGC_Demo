@@ -6,7 +6,7 @@ import type { RootState } from '@/store';
 import Config from '@/config';
 import RtcClient from '@/lib/RtcClient';
 import { clearHistoryMsg } from '@/store/slices/room';
-import styles from './index.module.less';
+import styles from './index.module.css';
 
 function Interrupt() {
   const dispatch = useDispatch();

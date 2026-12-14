@@ -10,7 +10,7 @@ Configure the root `.env.local` following the
 npm run dev:server
 ```
 
-The API listens on port 3001 by default. Set `SERVER_PORT` to change it.
+The API listens on port 3001 by default. Set `SERVER_PORT` to change it. The Next.js app exposes these routes under `/api`. On IGA Pages, sign in with the [Demo credentials](../README.md#deploy-to-byteplus-iga-pages).
 
 | Endpoint | Response |
 | :-- | :-- |

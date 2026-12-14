@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 2026-12-12
+    - Run the Demo with Next.js and publish a password-protected preview to BytePlus IGA Pages with `npm run pages:deploy`.
+
 - 2026-12-11
     - Load saved CLI provider and agent configuration into the existing Demo settings and preserve advanced request fields when editing them.
     - Fix the blank page caused by module initialization order during startup.

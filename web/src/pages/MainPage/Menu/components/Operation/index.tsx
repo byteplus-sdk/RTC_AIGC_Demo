@@ -8,8 +8,8 @@ import { isRealTimeCallMode } from '@/app/base';
 import DeviceDrawerButton from '../DeviceDrawerButton';
 import Interrupt from '../Interrupt';
 import WebSearchToggle from '../WebSearchToggle';
-import styles from './index.module.less';
-import rowStyles from '../Interrupt/index.module.less';
+import styles from './index.module.css';
+import rowStyles from '../Interrupt/index.module.css';
 
 function Operation() {
   const { isJoined, isShowSubtitle, isAINREnable } = useSelector((state: RootState) => state.room);

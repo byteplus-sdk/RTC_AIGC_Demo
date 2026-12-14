@@ -590,3 +590,21 @@ test('preflight reports missing avatar credentials before creating any task', as
  const res=await post(`${base}/preflight?action=StartVoiceChat`,{Config:{LLMConfig:{Provider:'OpenAI'},ASRConfig:{Provider:'Amazon'},TTSConfig:{Provider:'OpenAI'},AvatarConfig:{Enabled:true,Provider:'Akool',ProviderParams:{AvatarId:'avatar'}}}});
  const result=await res.json();assert.equal(res.status,200);assert.equal(result.ready,false);assert.equal(calls,0);
 });
+
+test('Pages binds calls to the configured application and supports both call modes', async t => {
+  const actions = [];
+  const base = await serve(t, { pages: true, fetchImpl: async url => {
+    actions.push(new URL(url).searchParams.get('Action'));
+    return { json: async () => ({ Result: 'ok' }) };
+  } });
+  const endpoint = base + '/proxyAIGCFetch?action=';
+  const invalid = await post(endpoint + 'StopVoiceChat', { AppId: 'other' });
+  assert.equal(invalid.status, 400);
+  for (const suffix of ['', 'WithRealtimeAPI']) {
+    const task = { AppId: env.RTC_APP_ID, RoomId: 'room', TaskId: 'task' };
+    const request = suffix ? { LLMConfig: {} } : { Config: { LLMConfig: { Provider: 'OpenAI' } } };
+    assert.equal((await post(endpoint + 'StartVoiceChat' + suffix, { ...task, ...request })).status, 200);
+    assert.equal((await post(endpoint + 'StopVoiceChat' + suffix, task)).status, 200);
+  }
+  assert.deepEqual(actions, ['StartVoiceChat', 'StopVoiceChat', 'StartVoiceChatWithRealtimeAPI', 'StopVoiceChatWithRealtimeAPI']);
+});

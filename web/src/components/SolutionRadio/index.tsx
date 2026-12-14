@@ -5,7 +5,7 @@ import { CALL_TYPE } from '@/app/base';
 import { ModeOptions, PopoverContent } from '@/config';
 import cascading from '@/assets/img/CascadingSolution.svg';
 import endToEnd from '@/assets/img/EndToEnd.svg';
-import styles from './index.module.less';
+import styles from './index.module.css';
 
 const icons = { [CALL_TYPE.VOICE_CHAT]: cascading, [CALL_TYPE.REAL_TIME]: endToEnd };
 

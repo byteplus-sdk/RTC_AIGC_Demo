@@ -2,7 +2,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
 import { Icon, Name } from '@/config/scene';
 import UserTag from '../UserTag';
-import style from './index.module.less';
+import style from './index.module.css';
 import { useDeviceState } from '@/lib/useCommon';
 import CUSTOM from '@/assets/img/CUSTOM_AVATAR.svg';
 

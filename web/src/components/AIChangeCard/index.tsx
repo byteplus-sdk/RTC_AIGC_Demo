@@ -6,7 +6,7 @@ import { ModelMap, ModelNames } from '@/config/voiceChat/llm';
 import { Provider } from '@/config/basic';
 import { isRealTimeCallMode } from '@/app/base';
 import CheckScene from './CheckScene';
-import styles from './index.module.less';
+import styles from './index.module.css';
 
 function AIChangeCard() {
   const { scene, aiConfig } = useSelector((state: RootState) => state.room);

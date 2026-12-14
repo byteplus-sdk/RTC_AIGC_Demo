@@ -3,21 +3,18 @@
  * SPDX-license-identifier: BSD-3-Clause
  */
 
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Provider } from 'react-redux';
+import { ConfigProvider } from '@arco-design/web-react';
+import enUS from '@arco-design/web-react/es/locale/en-US';
 import MainPage from './pages/MainPage';
-import '@arco-design/web-react/dist/css/arco.css';
+import store from './store';
 
-function App() {
+export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/">
-          <Route index element={<MainPage />} />
-          <Route path="/*" element={<MainPage />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <Provider store={store}>
+      <ConfigProvider locale={enUS}>
+        <MainPage />
+      </ConfigProvider>
+    </Provider>
   );
 }
-
-export default App;

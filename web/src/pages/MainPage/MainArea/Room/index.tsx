@@ -16,7 +16,7 @@ import Config from '@/config';
 import AIAvatarCard from '@/components/AIAvatarCard';
 import UserTag from '@/components/UserTag';
 import { Name } from '@/config/scene';
-import style from './index.module.less';
+import style from './index.module.css';
 
 function Room() {
   const { isFullScreen, isShowSubtitle, scene } = useSelector((state: RootState) => state.room);

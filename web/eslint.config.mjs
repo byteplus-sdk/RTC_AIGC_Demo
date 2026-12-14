@@ -8,7 +8,7 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ['src/**/*.{js,jsx,ts,tsx}'],
+    files: ['{src,pages}/**/*.{js,jsx,ts,tsx}'],
     languageOptions: { globals: { ...globals.browser, ...globals.node, ...globals.vitest } },
     plugins: { 'react-hooks': hooks },
     rules: {

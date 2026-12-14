@@ -5,12 +5,16 @@
   "license": "BSD-3-Clause",
   "scripts": {
     "setup": "npm ci && npm --prefix server ci && npm --prefix web ci",
-    "dev": "node scripts/dev.cjs",
+    "dev": "npm --prefix web run styles && node scripts/dev.cjs",
     "dev:server": "node scripts/dev.cjs server",
-    "dev:web": "node scripts/dev.cjs web",
+    "dev:web": "npm --prefix web run styles && node scripts/dev.cjs web",
     "build": "npm --prefix web run build",
     "typecheck": "npm --prefix web run typecheck",
-    "test": "node --test scripts/*.test.cjs && npm --prefix server test && npm --prefix web test"
+    "test": "node --test scripts/*.test.cjs && npm --prefix server test && npm --prefix web test",
+    "start": "npm --prefix web start",
+    "lint": "npm --prefix web run lint",
+    "pages:build": "node scripts/pages.cjs build",
+    "pages:deploy": "node scripts/pages.cjs deploy"
   },
   "engines": {
     "node": ">=22.13.0 <23",

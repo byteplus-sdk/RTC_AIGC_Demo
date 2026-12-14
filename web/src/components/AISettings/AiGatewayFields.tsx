@@ -1,7 +1,7 @@
 import { Input } from '@arco-design/web-react';
 import type { AiGatewaySettings, GatewayJsonError, SpeechModule } from '@/config/voiceChat/aiGateway';
 import TitleCard from '../TitleCard';
-import styles from './index.module.less';
+import styles from './index.module.css';
 
 interface Props {
   module: SpeechModule;

@@ -4,7 +4,7 @@
  */
 
 import { memo } from 'react';
-import style from './index.module.less';
+import style from './index.module.css';
 
 interface IAudioLoadingProps extends React.HTMLAttributes<HTMLDivElement> {
   loading?: boolean;

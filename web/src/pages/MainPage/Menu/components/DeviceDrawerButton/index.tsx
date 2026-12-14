@@ -13,7 +13,7 @@ import RtcClient from '@/lib/RtcClient';
 import { useDeviceState } from '@/lib/useCommon';
 import { updateSelectedDevice } from '@/store/slices/device';
 import utils from '@/utils/utils';
-import styles from './index.module.less';
+import styles from './index.module.css';
 
 interface IDeviceDrawerButtonProps {
   type?: MediaType.AUDIO | MediaType.VIDEO;

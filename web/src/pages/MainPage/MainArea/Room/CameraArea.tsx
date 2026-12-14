@@ -10,7 +10,7 @@ import UserTag from '@/components/UserTag';
 import AIAvatarCard from '@/components/AIAvatarCard';
 import CameraCloseNote from '@/assets/img/CameraCloseNote.svg';
 import { Name } from '@/config/scene';
-import styles from './index.module.less';
+import styles from './index.module.css';
 
 export default function CameraArea() {
   const { localUser, remoteUsers, isFullScreen, scene } = useSelector(
