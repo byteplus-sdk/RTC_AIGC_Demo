@@ -187,7 +187,7 @@ export const useJoin = (): [
         dispatch(updateAIGCState({ isAIGCEnable: false }));
         dispatch(clearHistoryMsg());
       }
-      const proxyHost = import.meta.env.REACT_APP_AIGC_PROXY_HOST || 'http://localhost:3001';
+      const proxyHost = process.env.REACT_APP_AIGC_PROXY_HOST || '/api';
       Modal.error({
         title: 'Unable to start conversation',
         content:

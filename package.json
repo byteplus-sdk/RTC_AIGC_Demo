@@ -10,7 +10,9 @@
     "dev:web": "node scripts/dev.cjs web",
     "build": "npm --prefix web run build",
     "typecheck": "npm --prefix web run typecheck",
-    "test": "node --test scripts/*.test.cjs && npm --prefix server test && npm --prefix web test"
+    "test": "node --test scripts/*.test.cjs && npm --prefix server test && npm --prefix web test",
+    "start": "npm --prefix web start",
+    "lint": "npm --prefix web run lint"
   },
   "engines": {
     "node": ">=22.13.0 <23",

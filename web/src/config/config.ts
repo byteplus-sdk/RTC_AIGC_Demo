@@ -113,7 +113,7 @@ export class ConfigFactory {
   }
 
   loadConfiguration(runtime: RuntimeConfiguration) {
-    if (runtime.appId && !import.meta.env.REACT_APP_RTC_APP_ID &&
+    if (runtime.appId && !process.env.REACT_APP_RTC_APP_ID &&
       (runtime.configured || !this.AppId || this.AppId === 'Your AppId')) this.AppId = runtime.appId;
     this.#runtimeRequest = undefined;
     if (!runtime.configured) return;

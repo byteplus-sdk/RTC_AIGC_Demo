@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- 2026-12-17
+    - Update Vite and semver in the web and server development dependencies to address security advisories.
+- 2026-12-12
+    - Run the Demo with Next.js and serve the web app and API together with `npm start` after building.
+
 - 2026-12-11
     - Load saved CLI provider and agent configuration into the existing Demo settings and preserve advanced request fields when editing them.
     - Fix the blank page caused by module initialization order during startup.

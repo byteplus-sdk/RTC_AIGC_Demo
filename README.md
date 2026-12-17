@@ -1,7 +1,7 @@
 # BytePlus RTC Conversational AI Demo
 
 Talk to an AI agent in your browser, or share your screen and ask it to explain
-what you see. This React demo supports OpenAI Realtime and a Flexible mode
+what you see. This Next.js demo supports OpenAI Realtime and a Flexible mode
 where you choose the speech recognition, language model, and text-to-speech providers.
 
 [Try the online demo](https://demo.byteplus.com/rtc/solution/aigc) · [CLI setup](#cli-setup) · [Manual setup](#manual-setup)
@@ -14,7 +14,7 @@ Use Node.js 22 (>=22.13) and npm 10. Choose one setup path below.
 
 The CLI saves your RTC settings and your choices for Flexible (model and speech resources), Realtime (OpenAI API key), or both in `.env.local`.
 
-The BytePlus conversational AI Skill guides ASR, LLM, TTS, avatar, and feature choices. Saved project configuration loads when the page opens; use **Configure** or the Skill to change these settings. This workflow requires the CLI development build with `config show --runtime`.
+The BytePlus conversational AI Skill guides ASR, LLM, TTS, avatar, and feature choices. Saved project configuration loads when the page opens; use **Configure** or the Skill to change these settings. This workflow requires convo-cli 0.0.1 or later with `config show --runtime`.
 
 ```shell
 npm install -g @byteplus/convo-cli
@@ -102,12 +102,10 @@ npm test
 npm run build
 ```
 
-The build writes to `web/dist/`. Set `REACT_APP_AIGC_PROXY_HOST` to the deployed
-API URL before building. On the API server, set the same `REACT_APP_AIGC_PROXY_HOST`
-and set `DEMO_WEB_ORIGIN` to the exact frontend origin (for example,
-`https://demo.example.com`). For Flexible mode with ModelArk, set
-`REACT_APP_MODEL_ENDPOINT_ID` to populate the default endpoint.
-`REACT_APP_RTC_APP_ID` sets the AppID in manual mode.
+Run `npm start` after building to serve the Next.js application and its API at
+`/api`. The local build writes to `web/.next/`. For a separate API deployment,
+set `REACT_APP_AIGC_PROXY_HOST` on both services and `DEMO_WEB_ORIGIN` on the
+API server to the exact frontend origin. Rebuild after changing public settings.
 
 ## Troubleshooting
 

@@ -14,7 +14,7 @@ vi.mock('@byteplus/rtc', () => ({
   NetworkQuality: { UNKNOWN: 0 },
 }));
 
-const originalMode = import.meta.env.REACT_APP_MODE;
+const originalMode = process.env.REACT_APP_MODE;
 let previous;
 beforeEach(() => {
   vi.stubEnv('REACT_APP_MODE', 'flexible');
