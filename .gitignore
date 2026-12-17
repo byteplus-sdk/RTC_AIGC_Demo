@@ -29,5 +29,6 @@ yarn-error.log*
 /log
 
 .next/
+.iga/
 next-env.d.ts
 *.tsbuildinfo

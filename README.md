@@ -4,7 +4,7 @@ Talk to an AI agent in your browser, or share your screen and ask it to explain
 what you see. This Next.js demo supports OpenAI Realtime and a Flexible mode
 where you choose the speech recognition, language model, and text-to-speech providers.
 
-[Try the online demo](https://demo.byteplus.com/rtc/solution/aigc) · [CLI setup](#cli-setup) · [Manual setup](#manual-setup)
+[Try the online demo](https://demo.byteplus.com/rtc/solution/aigc) · [CLI setup](#cli-setup) · [Manual setup](#manual-setup) · [IGA Pages](#deploy-to-byteplus-iga-pages)
 
 ## Setup and configuration
 
@@ -106,6 +106,14 @@ Run `npm start` after building to serve the Next.js application and its API at
 `/api`. The local build writes to `web/.next/`. For a separate API deployment,
 set `REACT_APP_AIGC_PROXY_HOST` on both services and `DEMO_WEB_ORIGIN` on the
 API server to the exact frontend origin. Rebuild after changing public settings.
+
+## Deploy to BytePlus IGA Pages
+
+Ask the BytePlus conversational AI Skill to build a preview or publish it to an
+IGA Pages upload project. The [preview link](https://docs.byteplus.com/en/docs/iga/pages-manage-deployment)
+expires after three hours. Anyone with a valid link can start billable calls.
+Share it privately and use dedicated credentials with limited permissions.
+Configure access controls for both the site and API before using a custom domain.
 
 ## Troubleshooting
 

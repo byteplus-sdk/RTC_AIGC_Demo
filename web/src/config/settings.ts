@@ -25,6 +25,7 @@ export const getSettings = () => ({
 
 export const getConfigSnapshot = () => ({
   ...getSettings(),
+  sessionDuration: config.sessionDuration,
   interruptMode: config.interruptMode,
   LLMWebSearchEnabled: config.LLMWebSearchEnabled,
   CustomMcpList: config.CustomMcpList.map((item) => ({ ...item })),

@@ -6,6 +6,17 @@ import { CALL_TYPE, setCallMode } from '@/app/base';
 
 beforeEach(() => sessionStorage.clear());
 
+test('loads the Pages RTC app and ModelArk endpoint at runtime', () => {
+  const config = new ConfigFactory();
+  config.loadConfiguration({
+    appId: 'cloud-app', endpointId: 'cloud-endpoint', sessionDuration: 90, customLlmUrl: 'https://llm.example.com',
+  });
+  expect(config.sessionDuration).toBe(90);
+  expect(config.CustomModelURL).toBe('https://llm.example.com');
+  expect(config.AppId).toBe('cloud-app');
+  expect(config.config.Config.LLMConfig.EndPointId).toBe('cloud-endpoint');
+});
+
 function runtime() {
   return {
     appId: 'legacy-app', configured: true,

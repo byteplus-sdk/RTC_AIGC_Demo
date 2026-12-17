@@ -10,15 +10,16 @@ export const SESSION_DURATION =
     : 1800;
 
 export default function SessionTime({ enforce = false }: { enforce?: boolean }) {
-  const { isJoined, roomId, sessionStartedAt } = useSelector((state: RootState) => state.room);
-  const [remaining, setRemaining] = useState(SESSION_DURATION);
+  const { isJoined, roomId, sessionStartedAt, aiConfig } = useSelector((state: RootState) => state.room);
+  const duration = aiConfig?.sessionDuration ?? SESSION_DURATION;
+  const [remaining, setRemaining] = useState(duration);
   const leave = useLeave();
   const leaveRef = useRef(leave);
   leaveRef.current = leave;
   useEffect(() => {
-    setRemaining(SESSION_DURATION);
+    setRemaining(duration);
     if (!isJoined) return;
-    const deadline = (sessionStartedAt || Date.now()) + SESSION_DURATION * 1000;
+    const deadline = (sessionStartedAt || Date.now()) + duration * 1000;
     let expired = false;
     const tick = () => {
       const value = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
@@ -31,7 +32,7 @@ export default function SessionTime({ enforce = false }: { enforce?: boolean }) 
     tick();
     const timer = window.setInterval(tick, 1000);
     return () => window.clearInterval(timer);
-  }, [isJoined, roomId, sessionStartedAt, enforce]);
+  }, [isJoined, roomId, sessionStartedAt, enforce, duration]);
   if (enforce) return null;
   return (
     <span>

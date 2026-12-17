@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
@@ -17,8 +18,12 @@ export function apiRewrites(env) {
 
 export default function configure(phase) {
   const dev = phase === 'phase-development-server';
-  if (!dev) serverRequire('dotenv').config({ path: process.env.DEMO_ENV_FILE || root + '.env.local' });
-  const env = process.env;
+  const pages = process.env.DEMO_PAGES_BUILD === '1';
+  if (pages && readdirSync(new URL('.', import.meta.url)).some(name => /^\.env($|\.)/.test(name))) {
+    throw new Error('Keep environment files outside web/ when building for IGA Pages.');
+  }
+  if (!dev && !pages) serverRequire('dotenv').config({ path: process.env.DEMO_ENV_FILE || root + '.env.local' });
+  const env = pages ? {} : process.env;
   return {
     outputFileTracingRoot: root,
     outputFileTracingExcludes: { '*': ['../.env*'] },
@@ -51,6 +56,7 @@ export default function configure(phase) {
       return { beforeFiles: dev ? apiRewrites(env) : [] };
     },
     env: {
+      DEMO_PAGES_BUILD: pages ? '1' : '0',
       REACT_APP_MODE: env.REACT_APP_MODE || 'flexible',
       REACT_APP_RTC_APP_ID: env.REACT_APP_RTC_APP_ID || env.RTC_APP_ID || '',
       REACT_APP_AIGC_PROXY_HOST: env.REACT_APP_AIGC_PROXY_HOST || '/api',

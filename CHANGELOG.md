@@ -3,6 +3,7 @@
 ## Unreleased
 
 - 2026-12-17
+    - Build and publish IGA Pages previews with the BytePlus conversational AI Skill and open them with a signed preview link.
     - Update Vite and semver in the web and server development dependencies to address security advisories.
 - 2026-12-12
     - Run the Demo with Next.js and serve the web app and API together with `npm start` after building.

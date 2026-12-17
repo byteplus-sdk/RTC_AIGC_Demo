@@ -19,7 +19,7 @@ const AGENT_ACTIONS = new Set([
   'StartVoiceChatWithRealtimeAPI', 'StopVoiceChatWithRealtimeAPI',
 ]);
 
-function createApp({ fetchImpl, env = process.env, probeSpeech, execFileImpl } = {}) {
+function createApp({ pages = false, fetchImpl, env = process.env, probeSpeech, execFileImpl } = {}) {
   const config = loadConfig(env);
   const app = new Koa();
   const controller = new AbortController();
@@ -44,7 +44,7 @@ function createApp({ fetchImpl, env = process.env, probeSpeech, execFileImpl } =
     }
   });
 
-  app.use(companionCors(config, env));
+  if (!pages) app.use(companionCors(config, env));
   app.use(bodyParser());
 
   app.use(async (ctx) => {
@@ -59,7 +59,23 @@ function createApp({ fetchImpl, env = process.env, probeSpeech, execFileImpl } =
       return;
     }
     if (ctx.method === 'GET' && ctx.path === '/runtimeConfig') {
-      ctx.body = { Result: runtime.runtimeConfig ? await runtime.runtimeConfig() : { appId: config.appId } };
+      const result = runtime.runtimeConfig ? await runtime.runtimeConfig() : { appId: config.appId };
+      if (pages) {
+        result.endpointId = env.BYTEPLUS_MODEL_ENDPOINT_ID;
+        if (env.BYTEPLUS_MODEL_ENDPOINTS) {
+          let endpoints;
+          try { endpoints = JSON.parse(env.BYTEPLUS_MODEL_ENDPOINTS); }
+          catch { ctx.throw(500, 'Check BYTEPLUS_MODEL_ENDPOINTS'); }
+          if (!endpoints || Array.isArray(endpoints) || typeof endpoints !== 'object' ||
+              Object.values(endpoints).some(id => typeof id !== 'string')) ctx.throw(500, 'Check BYTEPLUS_MODEL_ENDPOINTS');
+          result.modelEndpoints = endpoints;
+        }
+        const url = URL.parse(env.CUSTOM_LLM_URL);
+        if (url?.protocol === 'https:' && !url.username && !url.password && !url.search && !url.hash)
+          result.customLlmUrl = env.CUSTOM_LLM_URL.trim();
+        result.sessionDuration = Number(env.SESSION_DURATION_SECONDS) || undefined;
+      }
+      ctx.body = { Result: result };
       return;
     }
 
@@ -71,6 +87,7 @@ function createApp({ fetchImpl, env = process.env, probeSpeech, execFileImpl } =
       const action = ctx.request.query.action;
 
       if (!AGENT_ACTIONS.has(action)) ctx.throw(400, `unsupported action ${action}`);
+      if (pages && body?.AppId !== config.appId) ctx.throw(400, 'AppId does not match RTC_APP_ID');
       await runtime.prepare(action, body);
       ctx.body = await lifecycle.request(action, body);
       return;

@@ -12,12 +12,16 @@ import { isLlmProviderAllowedForWebSearch, ModuleType, Provider, PROMPT } from '
 
 import type { IVoiceType } from './voiceChat/tts';
 import { BYTE_PLUS_VOICE_TYPE, BYTE_PLUS_TTS_2_VOICE_TYPE, getSeedTtsVersionFromVoice } from './voiceChat/tts';
-import { ModelNames, THINKING_TYPE, isDeepThinkingMode, isVisionMode } from './voiceChat/llm';
+import { ArkModel, ModelNames, THINKING_TYPE, isDeepThinkingMode, isVisionMode } from './voiceChat/llm';
 import type { SeedVersion } from './voiceChat/seedVersion';
 import type { LlmCustomMcpEntry } from './voiceChat/mcpManager';
 
 export interface RuntimeConfiguration {
   appId?: string;
+  endpointId?: string;
+  modelEndpoints?: Record<string, string>;
+  customLlmUrl?: string;
+  sessionDuration?: number;
   configured?: boolean;
   configuration?: Record<string, any>;
   request?: Record<string, any> | null;
@@ -68,6 +72,8 @@ export class ConfigFactory {
    */
   AppId = 'Your AppId';
 
+  sessionDuration?: number;
+
   /**
    * @note RTC RoomId
    *       You can use uuid() for random generation or customize it.
@@ -113,6 +119,16 @@ export class ConfigFactory {
   }
 
   loadConfiguration(runtime: RuntimeConfiguration) {
+    if (runtime.modelEndpoints) {
+      for (const [name, id] of Object.entries(runtime.modelEndpoints)) {
+        if (Object.hasOwn(ArkModel, name) && typeof id === 'string') ArkModel[name].endPointId = id;
+      }
+      if (Object.hasOwn(ArkModel, this.Model)) this.endPointId = ArkModel[this.Model].endPointId;
+    }
+    if (runtime.endpointId) this.endPointId = runtime.endpointId;
+    if (runtime.customLlmUrl) this.CustomModelURL = runtime.customLlmUrl;
+    if (runtime.sessionDuration && Number.isSafeInteger(runtime.sessionDuration) && runtime.sessionDuration > 0)
+      this.sessionDuration = runtime.sessionDuration;
     if (runtime.appId && !process.env.REACT_APP_RTC_APP_ID &&
       (runtime.configured || !this.AppId || this.AppId === 'Your AppId')) this.AppId = runtime.appId;
     this.#runtimeRequest = undefined;
